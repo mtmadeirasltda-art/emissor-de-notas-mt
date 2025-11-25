@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Notinha Profissional - Depósito de Madeiras Mato Grosso</title>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+    body { font-family: Arial; padding: 20px; background:#e9ecef; }
+    .card { background:white; padding:20px; max-width:550px; margin:auto; border-radius:14px; box-shadow:0 0 15px #0003; }
+    label { display:block; margin-top:15px; font-weight:bold; }
+    input { padding:10px; width:100%; border-radius:8px; border:1px solid #aaa; margin-top:5px; }
+    table { width:100%; margin-top:15px; border-collapse:collapse; }
+    table, th, td { border:1px solid #444; }
+    th, td { padding:8px; text-align:left; }
+    button { margin-top:20px; padding:12px; width:100%; border:none; border-radius:8px; background:#28a745; color:white; font-size:16px; cursor:pointer; }
+    button:hover { background:#1e7e34; }
+    #nota { background:white; padding:20px; margin-top:30px; border-radius:12px; width:480px; display:none; }
+    .header { text-align:center; border-bottom:2px solid #000; padding-bottom:10px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Notinha Profissional</h2>
+
+    <label>Nome do Cliente:</label>
+    <input id="cliente">
+
+    <label>Endereço:</label>
+    <input id="endereco" value="Rua Exemplo 123 - Cidade/UF">
+
+    <label>Produto:</label>
+    <input id="produto">
+
+    <label>Preço:</label>
+    <input id="preco">
+
+    <button onclick="gerar()">Gerar PDF Profissional</button>
+</div>
+
+<div id="nota">
+    <div class="header">
+        <h2>Depósito de Madeiras Mato Grosso</h2>
+        <p><b>Notinha de Venda</b></p>
+    </div>
+
+    <p><b>Cliente:</b> <span id="nCliente"></span></p>
+    <p><b>Endereço:</b> <span id="nEndereco"></span></p>
+
+    <table>
+        <tr>
+            <th>Produto</th>
+            <th>Preço</th>
+        </tr>
+        <tr>
+            <td id="nProduto"></td>
+            <td id="nPreco"></td>
+        </tr>
+    </table>
+</div>
+
+<script>
+async function gerar() {
+    document.getElementById('nota').style.display = 'block';
+
+    document.getElementById('nCliente').innerText = document.getElementById('cliente').value;
+    document.getElementById('nEndereco').innerText = document.getElementById('endereco').value;
+    document.getElementById('nProduto').innerText = document.getElementById('produto').value;
+    document.getElementById('nPreco').innerText = document.getElementById('preco').value;
+
+    const area = document.getElementById('nota');
+    const canvas = await html2canvas(area);
+    const img = canvas.toDataURL("image/png");
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF();
+
+    pdf.addImage(img, "PNG", 10, 10, 190, 0);
+    pdf.save("notinha_profissional.pdf");
+}
+</script>
+
+</body>
+</html>
